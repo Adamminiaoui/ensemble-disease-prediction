@@ -1,0 +1,16 @@
+# Données : jamais dans le dépôt (trop lourdes, et sous la licence de leurs sources)
+data/
+
+# Article publié : protégé par le droit d'auteur
+references/*.pdf
+
+# Fichiers temporaires
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+*.zip
+mlruns/
+mlartifacts/
+mlflow.db

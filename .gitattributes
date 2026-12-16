@@ -1,0 +1,2 @@
+# Les PDF sont des fichiers binaires : git ne doit pas les modifier
+*.pdf binary

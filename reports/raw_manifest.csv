@@ -1,0 +1,37 @@
+Dossier,Fichier,Taille (octets),SHA-256
+D01_heart_comprehensive,heart_statlog_cleveland_hungary_final.csv,39689,7d7dc50ab0883efba2bd52e6aac4a273407f48fefe2f1e2503f202c82e6b36be
+D01_heart_comprehensive,[TOTAL : 1 fichiers],39689,
+D02_heart_attack,D02_heart_attack.csv,12776,548eaf3b9d47152c9e0d25c167dc629740e8a4a13366a9be8fbd789ac3d2ebae
+D02_heart_attack,[TOTAL : 1 fichiers],12776,
+D03_heart_disease,heart.csv,38114,ddb2996b2f4db2e00aad13f4518200179ff69f79093838e3c21ffa672ebec0f1
+D03_heart_disease,[TOTAL : 1 fichiers],38114,
+D04_heart_failure,heart_failure_clinical_records.csv,13793,2524f43d9c6dc1d86d9feca3293886ab74f7f54308b89fa475e44deaef89a543
+D04_heart_failure,[TOTAL : 1 fichiers],13793,
+D05_liver_disorders,liver_disorders_complet.csv,7689,860d45b665a61930a0760d6df08d8702dd49f76b183899adf77aca5c29ed058a
+D05_liver_disorders,[TOTAL : 1 fichiers],7689,
+D06_indian_liver,D06_indian_liver.csv,24597,192dfdf52c2e310713f6fc9d8402ca5355ffd2a56a30bc66621ddf50a9b46798
+D06_indian_liver,[TOTAL : 1 fichiers],24597,
+D07_covid_liver_cancer,covid-liver.csv,66866,9c9a932cc76ff627937d984b4ae7f89e3cca0beb4015a512fe8f89bdab7b2ed2
+D07_covid_liver_cancer,[TOTAL : 1 fichiers],66866,
+D08_early_diabetes,D08_early_diabetes.csv,34682,f6bf14c5d2e939feccd78750da2542f131b78d80355ccf35f29554b1f03fcb97
+D08_early_diabetes,[TOTAL : 1 fichiers],34682,
+D09_diabetes_knn,diabetes.csv,23859,8c7716026ca6bc9a48326db822c4731390f6ad6fb8c43056fde460cf6202df16
+D09_diabetes_knn,[TOTAL : 1 fichiers],23859,
+D10_diabetes_2019,diabetes_dataset__2019.csv,98302,ff50221a906049407e40b069e4a7aa1575441ef3e915c1e97690cfbfdf7e7faf
+D10_diabetes_2019,[TOTAL : 1 fichiers],98302,
+D11_diabetic_retinopathy,D11_diabetic_retinopathy.csv,123840,c5f07e397baafe7ecc4f460b4b114cb069711d3b46dc269aeedaa17be4a3218d
+D11_diabetic_retinopathy,[TOTAL : 1 fichiers],123840,
+D12_ckd_kaggle,kidney_disease.csv,48551,835c57ec100db2d3751165fae615fec425caf444cca23bab6a853d4c08bf5556
+D12_ckd_kaggle,[TOTAL : 1 fichiers],48551,
+D13_ckd_pandit,new_model.csv,26297,7ea30b43648dee6a32b5e77913d4b5fef2ae49c84c484495787bffe7c10c6594
+D13_ckd_pandit,[TOTAL : 1 fichiers],26297,
+D14_kidney_stone,kidney-stone-dataset.csv,3725,30083bb37abfe2a48980e363bd12546a20215558f9968b2fae6368bb2fb5b579
+D14_kidney_stone,[TOTAL : 1 fichiers],3725,
+D15_ham10000,HAM10000_metadata.csv,563277,06aee5e603d313ba69de38263053c792a1dff030eb9c44a96ceb477ceefb99a5
+D15_ham10000,hmnist_28_28_L.csv,30807979,52aed5c673c906b8caff1c80a560541ca85ea315fa4baa41296b210576970ecc
+D15_ham10000,hmnist_28_28_RGB.csv,91820383,3174e364e6b07522ee5a8b7fe7101aed9f8c2d2be87d4f0329e19b5ad3be3dd2
+D15_ham10000,hmnist_8_8_L.csv,2537778,0843e3376213f12432437c156fc23433b31de22c72000e3d8a2238c25305ef7c
+D15_ham10000,hmnist_8_8_RGB.csv,7524968,5fb146fdc2a08e9928efa08afb8ca83ec6e5f900e7b79a46f6fed3b0e05e2362
+D15_ham10000,[TOTAL : 10020 fichiers],2903469944,
+D16_dermatology,D16_dermatology.csv,27764,cff7c584c8011cd3e6f663cc7a6cb33f6c556a607595eeacf8479049c21c2708
+D16_dermatology,[TOTAL : 1 fichiers],27764,
