@@ -15,7 +15,7 @@ Méthode : **TDSP** (Team Data Science Process).
 | `reports/` | Rapports de compréhension, de nettoyage et d'audit |
 | `output/pdf/` | Rapport du pipeline TDSP et audit des datasets |
 
-Les données ne sont **pas** dans ce dépôt. Elles viennent de Kaggle et de l'UCI, et doivent être placées dans `data/`.
+Les données ne sont **pas** dans ce dépôt. Elles viennent de Kaggle et de l'UCI, et doivent être placées dans `data/` (voir le tableau « Données »).
 
 ## Installation
 
@@ -23,8 +23,41 @@ Les données ne sont **pas** dans ce dépôt. Elles viennent de Kaggle et de l'U
 python -m pip install -r requirements.txt
 ```
 
-## Prochaines versions
+## Avancement par rapport à la V0
 
-- Modélisation : 6 algorithmes d'Ensemble Learning et suivi avec MLflow
+| | V0 | Maintenant |
+|---|---|---|
+| **Valeurs manquantes** | Médiane ou valeur la plus fréquente | Random Forest + KNN, avec une mesure de l'erreur |
+| **Doublons de D08** | Gardés | Supprimés (269 lignes) |
+| **Images de D15** | Séparation par lésion | Une seule image par lésion |
+| **Règles de nettoyage** | Dans le code | Dans un seul fichier : `config/datasets.json` |
+| **Explications** | Rapports PDF | Notebook expliqué : objectifs, nettoyage, familles de maladies |
+
+Le travail se trouve dans `notebooks/EnsembleLearning.ipynb`. Les résultats de la préparation sont dans `reports/preparation_report.csv` et `reports/imputation_evaluation.csv`. Le script qui les produit, `pipeline.py`, sera ajouté avec la modélisation : sans lui, les dernières cellules du notebook (valeurs manquantes) ne peuvent pas être relancées.
+
+## Données
+
+| ID | Fichier attendu (à renommer si besoin) | Source |
+|---|---|---|
+| D01 | `data/original/D01/heart_statlog_cleveland_hungary_final.csv` | Kaggle, *Heart Disease Dataset (Comprehensive)* |
+| D02 | `data/original/D02/D02_heart_attack.csv` | https://doi.org/10.24432/C52P4X |
+| D03 | `data/original/D03/heart.csv` | https://www.kaggle.com/datasets/johnsmith88/heart-disease-dataset |
+| D04 | `data/original/D04/heart_failure_clinical_records.csv` | UCI, *Heart Failure Clinical Records* (Chicco & Jurman, 2020) |
+| D05 | `data/original/D05/liver_disorders_complet.csv` | https://archive.ics.uci.edu/ml/datasets/Liver+Disorders |
+| D06 | `data/original/D06/D06_indian_liver.csv` | https://archive.ics.uci.edu/ml/datasets/ILPD+%28Indian+Liver+Patient+Dataset%29 |
+| D07 | `data/original/D07/covid-liver.csv` | https://www.kaggle.com/datasets/fedesoriano/covid19-effect-on-liver-cancer-prediction-dataset |
+| D08 | `data/original/D08/D08_early_diabetes.csv` | https://archive.ics.uci.edu/dataset/529/early+stage+diabetes+risk+prediction+dataset |
+| D09 | `data/original/D09/diabetes.csv` | https://www.kaggle.com/abdallamahgoub/diabetes |
+| D10 | `data/original/D10/diabetes_dataset__2019.csv` | https://www.kaggle.com/datasets/tigganeha4/diabetes-dataset-2019 |
+| D11 | `data/original/D11/messidor_features.arff` | UCI, *Diabetic Retinopathy Debrecen* (Antal & Hajdu, 2014) |
+| D12 | `data/original/D12/kidney_disease.csv` | https://www.kaggle.com/datasets/mansoordaku/ckdisease |
+| D13 | `data/original/D13/new_model.csv` | https://www.kaggle.com/datasets/abhia1999/chronic-kidney-disease |
+| D14 | `data/original/D14/kidney-stone-dataset.csv` | https://www.kaggle.com/datasets/harshghadiya/kidneystone |
+| D15 | `data/original/D15/HAM10000_metadata.csv` | https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000 |
+| D16 | `data/original/D16/D16_dermatology.csv` | https://archive.ics.uci.edu/ml/datasets/Dermatology |
+
+## Prochaines étapes
+
+- Modélisation : `pipeline.py`, 6 algorithmes d'Ensemble Learning et suivi avec MLflow
 - Évaluation et comparaison avec l'article
-- Déploiement
+- Rapport final et site web

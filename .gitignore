@@ -14,3 +14,4 @@ venv/
 mlruns/
 mlartifacts/
 mlflow.db
+notebooks/archive/

@@ -7,3 +7,4 @@ Pillow>=10
 reportlab>=4.2
 matplotlib>=3.8
 seaborn>=0.13
+notebook>=7
