@@ -25,13 +25,17 @@ python -m pip install -r requirements.txt
 
 ## Avancement par rapport à la V0
 
-| | V0 | Maintenant |
+| Étape | V0 | Maintenant |
 |---|---|---|
-| **Valeurs manquantes** | Médiane ou valeur la plus fréquente | Random Forest + KNN, avec une mesure de l'erreur |
-| **Doublons de D08** | Gardés | Supprimés (269 lignes) |
-| **Images de D15** | Séparation par lésion | Une seule image par lésion |
-| **Règles de nettoyage** | Dans le code | Dans un seul fichier : `config/datasets.json` |
-| **Explications** | Rapports PDF | Notebook expliqué : objectifs, nettoyage, familles de maladies |
+| **Imputation (nombres)** | `SimpleImputer` : médiane | Moyenne de deux prédictions : Random Forest (100 arbres) et `KNNImputer` (k = 5) |
+| **Imputation (catégories)** | `SimpleImputer` : valeur la plus fréquente | `RandomForestClassifier` (100 arbres) |
+| **Évaluation de l'imputation** | Aucune | 10 % des valeurs connues du Train sont masquées puis prédites : MAE, RMSE et accuracy |
+| **D08** | 269 doublons gardés, split par groupe (`StratifiedGroupKFold`) | Doublons supprimés : 520 → 251 lignes |
+| **D15** | 10 015 images, split par groupe (`lesion_id`) | Une image par `lesion_id` : 7 470 lignes ; `dx_type` retirée (risque de fuite de données) |
+| **Valeurs impossibles** | D01, D03, D09 | Ajout de `ST slope = 0` (D01) et `age = 0` (D15), traitées comme manquantes |
+| **Configuration** | Règles écrites dans le code Python | `config/datasets.json` : cible, types, colonnes retirées et codes manquants des 16 datasets |
+
+L'imputation est apprise sur le **Train** seulement, puis appliquée au Test, pour éviter la fuite de données. Le split est maintenant le même pour les 16 datasets : 80 % / 20 %, stratifié, avec `random_state = 42` (dans la V0, D08, D10 et D15 avaient un split par groupe).
 
 Le travail se trouve dans `notebooks/EnsembleLearning.ipynb`. Les résultats de la préparation sont dans `reports/preparation_report.csv` et `reports/imputation_evaluation.csv`. Le script qui les produit, `pipeline.py`, sera ajouté avec la modélisation : sans lui, les dernières cellules du notebook (valeurs manquantes) ne peuvent pas être relancées.
 
