@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Deep Thinkers{% endblock %}</title>
+<meta name="description" content="Answer a few questions, see if your signs match those of real patients, and know when to see a doctor.">
+<meta name="theme-color" content="#ecebf3">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body class="{% block body %}{% endblock %}">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/static/logo.svg" width="54" height="51" alt="">Deep Thinkers</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    {% for slug, c in checks.items() %}
+    <a href="/check/{{ slug }}"{% if request.path == '/check/' ~ slug %} aria-current="page"{% endif %}>{{ c.name }}</a>
+    {% endfor %}
+    <a class="btn small" href="/#start">Start a check</a>
+  </nav>
+</header>
+<main id="content">{% block main %}{% endblock %}</main>
+<footer class="foot">
+  <p>We help you notice the signs. Only a doctor can give you a diagnosis.</p>
+</footer>
+<script>
+  const menu = document.querySelector('.menu'), toggle = open => menu.setAttribute('aria-expanded', document.body.classList.toggle('nav-open', open));
+  menu.addEventListener('click', () => toggle());
+  document.querySelector('#nav').addEventListener('click', () => toggle(false));
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

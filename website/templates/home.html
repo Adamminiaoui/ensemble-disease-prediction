@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Deep Thinkers: listen to your body{% endblock %}
+{% block body %}home{% endblock %}
+{% block main %}
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="zones" id="zones">
+  <a href="/check/heart" data-organ="heart"><span>Heart</span></a>
+  <a href="/check/liver" data-organ="liver"><span>Liver</span></a>
+  <a href="/check/kidneys" data-organ="kidneys"><span>Kidneys</span></a>
+  <a href="/check/diabetes" data-organ="drop"><span>Diabetes</span></a>
+  <a href="/check/skin" data-organ="skin"><span>Skin</span></a>
+</div>
+
+<section class="scene hero" data-stage="ring" data-tone="violet">
+  <div class="hold"><div class="say">
+    <h1>Listen to your body before it has to shout.</h1>
+    <p>Answer a few questions or enter your lab results. See if they match those of real patients, and know when to see a doctor.</p>
+    <p class="acts"><a class="btn" href="#start">Start a check</a></p>
+  </div></div>
+</section>
+
+<section class="scene flip" data-stage="drop" data-organ="drop" data-tone="drop">
+  <div class="hold"><div class="say">
+    <h2>Always thirsty? It may not be the weather.</h2>
+    <p>Constant thirst and frequent urination can be early signs of diabetes. All it takes is 16 honest answers.</p>
+    <p class="acts"><a class="btn" href="/check/diabetes">Check for diabetes</a> <small class="need">No test needed</small></p>
+  </div></div>
+</section>
+
+<section class="scene result" data-stage="card" data-organ="drop" data-tone="violet">
+  <div class="hold">
+    <div class="say">
+      <h2>An answer you can actually understand.</h2>
+      <p>You get a score, the signs that weighed the most, and a PDF you can show your doctor.</p>
+    </div>
+    <div class="stand">
+      <div class="receipt">
+        <p class="tag">Example</p>
+        <p class="verdict">Your answers look like those of people ill with diabetes.</p>
+        <p class="big">97<small>out of 100</small></p>
+        <div class="track"><i style="width:97%"></i></div>
+        <ul>
+          <li><span>Urinating much more than usual</span><b>+11.9</b></li>
+          <li><span>Always thirsty</span><b>+9.7</b></li>
+        </ul>
+        <p class="next">It’s better to see a doctor. A simple blood test can confirm it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-stage="heart" data-organ="heart" data-tone="heart">
+  <div class="hold"><div class="say">
+    <h2>Every heart leaves clues.</h2>
+    <p>Chest pain, blood pressure, a stress test. Bring your results together and see what they look like next to those of real patients.</p>
+    <p class="acts"><a class="btn" href="/check/heart">Check your heart</a> <small class="need">With your blood test, ECG and stress test</small></p>
+  </div></div>
+</section>
+
+<section class="scene flip" data-stage="kidneys" data-organ="kidneys" data-tone="kidneys">
+  <div class="hold"><div class="say">
+    <h2>Kidneys suffer in silence. Lab results don’t.</h2>
+    <p>Copy 13 values from your blood and urine tests, and see which ones stand out.</p>
+    <p class="acts"><a class="btn" href="/check/kidneys">Check your kidneys</a> <small class="need">With your blood and urine results</small></p>
+  </div></div>
+</section>
+
+<section class="scene" data-stage="skin" data-organ="skin" data-tone="skin">
+  <div class="hold"><div class="say">
+    <h2>Six skin diseases that look like twins.</h2>
+    <p>Enter what you see on the skin and under the microscope, and get the closest match.</p>
+    <p class="acts"><a class="btn" href="/check/skin">Compare skin diseases</a> <small class="need">For doctors</small></p>
+  </div></div>
+</section>
+
+<section class="scene flip" data-stage="liver" data-organ="liver" data-tone="liver">
+  <div class="hold"><div class="say">
+    <h2>Two liver cancers. Two different fights.</h2>
+    <p>Enter eight facts about a patient with a liver cancer, and see which of the two cancers is the closest match.</p>
+    <p class="acts"><a class="btn" href="/check/liver">Compare liver cancers</a> <small class="need">For doctors</small></p>
+  </div></div>
+</section>
+
+<section class="scene choose" id="start" data-stage="ring" data-tone="violet">
+  <div class="hold"><div class="say">
+    <h2>Where do you want to start?</h2>
+    <ul class="pick">
+      <li><a href="/check/diabetes" data-organ="drop">Diabetes <small>no test needed</small></a></li>
+      <li><a href="/check/heart" data-organ="heart">Heart <small>with your blood test, ECG and stress test</small></a></li>
+      <li><a href="/check/kidneys" data-organ="kidneys">Kidneys <small>with your blood and urine results</small></a></li>
+      <li><a href="/check/skin" data-organ="skin">Skin <small>for doctors</small></a></li>
+      <li><a href="/check/liver" data-organ="liver">Liver <small>for doctors</small></a></li>
+    </ul>
+  </div></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/vendor/gsap.min.js"></script>
+<script src="/static/vendor/ScrollTrigger.min.js"></script>
+<script src="/static/vendor/SplitText.min.js"></script>
+<script src="/static/vendor/lenis.min.js"></script>
+<script type="module" src="/static/js/home.js"></script>
+{% endblock %}

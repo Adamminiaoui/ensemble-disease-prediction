@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ check.title }}: Deep Thinkers{% endblock %}
+{% block main %}
+<div class="lab" data-slug="{{ slug }}" data-organ="{{ check.organ }}" style="--tone:var(--{{ check.organ }})">
+  <aside class="organ"><canvas id="stage" aria-hidden="true"></canvas></aside>
+  <div class="work">
+    <form id="form" class="sheet" novalidate>
+      <div class="intro">
+        <h1>{{ check.title }}</h1>
+        <p class="lead">{{ check.need }} Your answers are never saved.</p>
+        {% if slug == 'heart' %}<p class="urgent">Strong chest pain right now? Don’t use this check. Call emergency services.</p>{% endif %}
+      </div>
+      <div class="progress"><span id="step-name" aria-live="polite"></span><progress id="bar" max="{{ check.steps|length }}" value="1" aria-label="Progress"></progress></div>
+      {% for name, items in check.steps %}{% set part = loop.index %}
+      <section class="step"{% if not loop.first %} hidden{% endif %}>
+        <h2 tabindex="-1">{{ name }}</h2>
+        {% if slug == 'skin' and 'microscope' in name %}<p><button type="button" class="chip absent">Mark the rest as absent</button></p>{% endif %}
+        {% for col, label, hint, answers in items %}{% set id = 'q' ~ part ~ '-' ~ loop.index %}
+        {% if answers[0] is number %}
+        <div class="q num" data-col="{{ col }}" data-min="{{ answers[0] }}" data-max="{{ answers[1] }}"{% if answers|length > 4 %} data-optional{% endif %}>
+          <label for="{{ id }}">{{ label }}</label>
+          {% if hint %}<p class="hint" id="{{ id }}-h">{{ hint }}</p>{% endif %}
+          <div class="field"><input id="{{ id }}" type="text" inputmode="{{ 'text' if answers[0] < 0 else 'decimal' }}" autocomplete="off" aria-describedby="{% if hint %}{{ id }}-h {% endif %}{% if answers[3] %}{{ id }}-u {% endif %}{{ id }}-e"><span>{{ answers[2] }}</span>{% if answers[3] %}<small id="{{ id }}-u">Usual: {{ answers[3] }}</small>{% endif %}</div>
+          <p class="err" id="{{ id }}-e" role="alert"></p>
+        </div>
+        {% else %}
+        <fieldset class="q" data-col="{{ col }}" aria-describedby="{{ id }}-e">
+          <legend>{{ label }}</legend>
+          {% if hint %}<p class="hint">{{ hint }}</p>{% endif %}
+          <div class="opts">{% for text, value in answers %}<label><input type="radio" name="{{ id }}" data-value='{{ value|tojson }}'><span>{{ text }}</span></label>{% endfor %}</div>
+          <p class="err" id="{{ id }}-e" role="alert"></p>
+        </fieldset>
+        {% endif %}
+        {% endfor %}
+      </section>
+      {% endfor %}
+      <p class="acts nav"><button type="button" class="link" id="back" hidden>Back</button><button type="submit" class="btn" id="next">Continue</button></p>
+      <p class="err" id="send-error" role="alert"></p>
+    </form>
+
+    <section id="result" class="sheet" hidden>
+      <p class="paper"><b>Deep Thinkers</b><span>{{ check.title }}</span><span id="date"></span></p>
+      <h1 id="answer" tabindex="-1"></h1>
+      <p class="advice" id="advice"></p>
+      <p id="outside" class="note" hidden></p>
+      <div class="gauge" id="gauge"><p class="big"><span id="score"></span><small>out of 100</small></p><div class="track"><i></i></div><p class="note">We raise a flag from 50. This score is not your real risk of being ill.</p></div>
+      <div id="ranking" hidden><h2>{{ check.match }}</h2><ol class="rank"></ol></div>
+      <h2>What weighed the most</h2>
+      <ul class="why" id="why"></ul>
+      <p class="doctor"><strong>This is not a diagnosis.</strong> Only a doctor can give you one.</p>
+      <details class="answers"><summary>Your answers</summary><dl id="recap"></dl></details>
+      <p class="acts"><button type="button" class="btn" id="print">Save as PDF or print</button><button type="button" class="link" id="edit">Change my answers</button><button type="button" class="link" id="restart">Start again</button></p>
+    </section>
+  </div>
+</div>
+<script type="application/json" id="texts">{{ {'yes': check.yes or '', 'no': check.no or '', 'advice': check.advice, 'match': 'match' in check}|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/check.js"></script>{% endblock %}
