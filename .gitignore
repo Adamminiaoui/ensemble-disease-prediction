@@ -1,5 +1,5 @@
 # Données : elles appartiennent à leurs auteurs
-data/
+/data/
 
 # Fichiers recréés par la pipeline
 saved_models/

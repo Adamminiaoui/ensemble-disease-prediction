@@ -141,6 +141,8 @@ def api_predict(slug):
     return jsonify(predict(slug, values))
 
 
+threading.Thread(target=lambda: [load_check(slug) for slug in CHECKS], daemon=True).start()    # get the models ready
+
+
 if __name__ == "__main__":
-    threading.Thread(target=lambda: [load_check(slug) for slug in CHECKS], daemon=True).start()    # get the models ready
     app.run(host="127.0.0.1", port=8000)
