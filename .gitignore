@@ -1,17 +1,18 @@
-# Données : jamais dans le dépôt (trop lourdes, et sous la licence de leurs sources)
+# Données : elles appartiennent à leurs auteurs
 data/
 
-# Article publié : protégé par le droit d'auteur
-references/*.pdf
-
-# Fichiers temporaires
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-venv/
-.venv/
-*.zip
+# Fichiers recréés par la pipeline
+saved_models/
+results/*.png
+results/comparison.csv
+mlflow.db
 mlruns/
 mlartifacts/
-mlflow.db
+
+# Fichiers locaux
+venv/
+__pycache__/
+.ipynb_checkpoints/
 notebooks/archive/
+reports/archive/
+*.zip

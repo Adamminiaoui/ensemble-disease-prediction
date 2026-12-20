@@ -1,8 +1,0 @@
-ZIP modeling handoff - Chronic Disease Project
-
-Included: code, executed notebook, requirements, raw/cleaned data, phase5 sans_fuite, project reports and PDFs.
-Excluded: kaggle_cache, tmp, __pycache__, legacy *_prepared.csv files at data/processed root, and phase5_article (contains known D12/id leakage).
-
-File count (excluding this inventory): 10239
-Uncompressed bytes (excluding this inventory): 2907944523
-D15 images are included.
