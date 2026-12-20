@@ -75,7 +75,7 @@ ALGORITHMS = {"bagging": "classical_bagging", "random_forest": "random_forest", 
 # ------------------------------------------------------------------ 0. Les fonctions du notebook
 def load_notebook_functions():
     # On garde seulement les imports et les fonctions du notebook (pas les démonstrations)
-    cells = nbformat.read(PROJECT_DIR / "notebooks" / "EnsembleLearning.ipynb", as_version=4).cells
+    cells = nbformat.read(PROJECT_DIR / "notebook" / "EnsembleLearning.ipynb", as_version=4).cells
     functions = {"CONFIG": CONFIG, "RANDOM_STATE": RANDOM_STATE, "RAW_DIR": RAW_DIR}
     for cell in cells:
         if cell.cell_type == "code":

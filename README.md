@@ -10,7 +10,7 @@ Article de référence : Mahajan et al. (2024), [*A comparative evaluation of ma
 
 | Élément | Rôle |
 |---|---|
-| [`notebooks/EnsembleLearning.ipynb`](notebooks/EnsembleLearning.ipynb) | Analyse des données, fonctions de nettoyage, création des modèles et résultats |
+| [`notebook/EnsembleLearning.ipynb`](notebook/EnsembleLearning.ipynb) | Analyse des données, fonctions de nettoyage, création des modèles et résultats |
 | [`pipeline.py`](pipeline.py) | Préparation, entraînement, évaluation et comparaison avec l'article |
 | `config/` | Règles de chaque jeu de données et scores publiés dans l'article |
 | `results/` | Scores et prédictions lus par le notebook |
