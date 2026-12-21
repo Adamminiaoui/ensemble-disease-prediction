@@ -28,6 +28,7 @@ function problem(q) {
   if (value === null) return isNumber(q) ? 'Please enter a number.' : 'Please choose one.';
   if (!isNumber(q)) return '';
   if (Number.isNaN(value)) return 'Please enter a number, for example 12.5.';
+  if (q.dataset.col.toLowerCase() === 'age' && +q.dataset.min > 1 && value > 0 && value < +q.dataset.min) return `This check is for people aged ${q.dataset.min} or older.`;
   return value < +q.dataset.min || value > +q.dataset.max ? 'This doesn’t look right. Check the value and its unit.' : '';
 }
 function show(q, text) {
@@ -106,22 +107,32 @@ function row(label, small, value, part, className = '') {
 }
 
 function render(r) {
-  const match = texts.match, alert = !match && r.answer === 1;
-  $('#answer').textContent = match ? `The closest match is ${r.ranking[0].name}.` : alert ? texts.yes : texts.no;
-  $('#advice').textContent = match || alert ? texts.advice : 'This is a good sign for your health, but it only looks at one disease and can miss something. If you have symptoms or a doubt, see a doctor.';
-  $('#advice').className = match ? 'lead' : `advice ${alert ? 'alert' : 'good'}`;
+  const match = texts.match, name = ['low', 'medium', 'high'][r.level];
+  $('#answer').textContent = match ? `The closest match is ${r.ranking[0].name}.` : { low: texts.no, medium: texts.some, high: texts.yes }[name];
+  $('#advice').textContent = match || name === 'high' ? texts.advice : name === 'medium' ? texts.ask : 'This is a good sign for your health, but it only looks at one disease and can miss something. If you have symptoms or a doubt, see a doctor.';
+  $('#advice').className = match ? 'lead' : `advice ${name}`;
   $('#outside').hidden = !r.outside.length;
-  $('#outside').textContent = `The model never saw a value like yours for: ${r.outside.join(', ').toLowerCase()}. Take this result with extra care.`;
+  $('#outside').textContent = `The model never saw a value like yours for ${r.outside.map(x => `“${x}”`).join(', ')}, so take this result with extra care.`;
   $('#gauge').hidden = match;
-  $('#gauge').classList.toggle('alert', alert);
-  $('#score').textContent = r.score;
-  $('#gauge i').style.width = `${r.score}%`;
+  $('#gauge').className = `gauge ${name}`;
+  if (!match) $('#level').textContent = ['Low', 'Medium', 'High'][r.level];
   $('#ranking').hidden = !match;
   if (match) $('#ranking ol').replaceChildren(...r.ranking.map((x, i) => row(x.name, '', `${x.score}%`, x.score, i ? 'quiet' : '')));
 
-  const top = Math.max(1, ...r.reasons.map(x => Math.abs(x.effect)));
-  const reasons = r.reasons.map(x => row(x.label, x.value, (x.effect > 0 ? '+' : '−') + Math.abs(x.effect), 100 * Math.abs(x.effect) / top, x.effect > 0 ? 'up' : 'quiet'));
-  $('#why').replaceChildren(...(reasons.length ? reasons : [make('li', 'No single answer changed the score. They all point the same way.', 'none')]));
+  if (match) {
+    const top = Math.max(1, ...r.reasons.map(x => Math.abs(x.effect)));
+    const reasons = r.reasons.map(x => row(x.label, x.value, (x.effect > 0 ? '+' : '−') + Math.abs(x.effect), 100 * Math.abs(x.effect) / top, x.effect > 0 ? 'up' : 'quiet'));
+    $('#why').replaceChildren(...(reasons.length ? reasons : [make('li', 'No single answer changed the result. They all point the same way.', 'none')]));
+  } else {
+    const care = r.attention.map(x => {
+      const li = make('li', '', 'care'), name = make('span', x.label);
+      name.append(make('small', x.usual ? `${x.value} · ${x.usual}` : x.value));
+      li.append(name, make('em', x.tag));
+      return li;
+    });
+    $('#order').hidden = !care.length;
+    $('#why').replaceChildren(...(care.length ? care : [make('li', r.level ? 'No single value stands out. The result comes from all your answers together.' : 'Nothing unusual in your answers.', 'none')]));
+  }
   $('#recap').replaceChildren(...questions.flatMap(q => [make('dt', q.querySelector('legend, label').textContent),
     make('dd', read(q) === null ? 'Not given' : isNumber(q) ? `${q.querySelector('input').value} ${q.querySelector('.field span').textContent}` : checked(q).nextElementSibling.textContent)]));
 

@@ -43,16 +43,18 @@
       <h1 id="answer" tabindex="-1"></h1>
       <p class="advice" id="advice"></p>
       <p id="outside" class="note" hidden></p>
-      <div class="gauge" id="gauge"><p class="big"><span id="score"></span><small>out of 100</small></p><div class="track"><i></i></div><p class="note">We raise a flag from 50. This score is not your real risk of being ill.</p></div>
+      <div class="gauge" id="gauge"><p class="big"><span id="level"></span><small>{{ check.signs }}</small></p><div class="levels" aria-hidden="true"><i>Low</i><i>Medium</i><i>High</i></div><p class="note">This compares you with the patients in our data. It is not your exact risk of being ill.</p></div>
       <div id="ranking" hidden><h2>{{ check.match }}</h2><ol class="rank"></ol></div>
-      <h2>What weighed the most</h2>
-      <ul class="why" id="why"></ul>
+      {% if check.match %}<h2>What weighed the most</h2>
+      {% else %}<h2>What needs your attention</h2>
+      <p class="note" id="order">What counted the most in your result comes first.{% if check.steps[0][1][0][0] == 'age' %} Your age and sex also count.{% endif %}</p>
+      {% endif %}<ul class="why" id="why"></ul>
       <p class="doctor"><strong>This is not a diagnosis.</strong> Only a doctor can give you one.</p>
       <details class="answers"><summary>Your answers</summary><dl id="recap"></dl></details>
       <p class="acts"><button type="button" class="btn" id="print">Save as PDF or print</button><button type="button" class="link" id="edit">Change my answers</button><button type="button" class="link" id="restart">Start again</button></p>
     </section>
   </div>
 </div>
-<script type="application/json" id="texts">{{ {'yes': check.yes or '', 'no': check.no or '', 'advice': check.advice, 'match': 'match' in check}|tojson }}</script>
+<script type="application/json" id="texts">{{ {'yes': check.yes or '', 'some': check.some or '', 'no': check.no or '', 'advice': check.advice, 'ask': check.ask or '', 'match': 'match' in check}|tojson }}</script>
 {% endblock %}
 {% block scripts %}<script type="module" src="/static/js/check.js"></script>{% endblock %}

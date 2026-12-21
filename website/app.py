@@ -11,9 +11,10 @@ import numpy as np
 import pandas as pd
 from flask import Flask, abort, jsonify, redirect, render_template, request
 
-from questions import CHECKS
+from questions import CHECKS, FINE
 
 MODELS = Path(__file__).resolve().parent / "models"
+MEDIUM, HIGH = .3, .7                                      # signs of the disease: low, medium from 0.3, high from 0.7
 
 app = Flask(__name__)
 
@@ -66,7 +67,8 @@ def read_answers(slug, data):
             try:
                 values[col] = float(str(value).replace(",", "."))
                 if not low <= values[col] <= high:
-                    errors[col] = "This doesn’t look right. Check the value and its unit."
+                    young = col.lower() == "age" and low > 1 and 0 < values[col] < low
+                    errors[col] = f"This check is for people aged {low} or older." if young else "This doesn’t look right. Check the value and its unit."
             except ValueError:
                 errors[col] = "Please enter a number."
         elif value in [v for _, v in answers] and not isinstance(value, bool):
@@ -80,6 +82,34 @@ def shown(answers, value):
     if isinstance(answers, tuple):
         return f"{value:g} {answers[2]}"
     return next(label for label, v in answers if v == value)
+
+
+def usual_range(col, usual, values):
+    """The usual range of a measure, as two numbers. The maximum heart rate follows the age."""
+    if col == "max heart rate":
+        top = 220 - values["age"]
+        return round(.85 * top), round(top)
+    return [float(x.replace(",", "")) for x in usual.split(" to ")]
+
+
+def attention(slug, values, effect):
+    """The values out of the usual range and the signs of illness. First, those that raised the result the most."""
+    found = []
+    for col, label, _, answers in questions(slug):
+        value = values[col]
+        if col.lower() in ("age", "sex", "gender") or value != value:
+            continue
+        if isinstance(answers, tuple):
+            low, high = usual_range(col, answers[3], values)
+            if low <= value <= high or (col == "max heart rate" and value > high):
+                continue
+            tag, usual = "Above usual" if value > high else "Below usual", f"Usual: {low:,g} to {high:,g}"
+        elif value in FINE.get(col, ["no", 0]):
+            continue
+        else:
+            tag, usual = "Worth checking", ""
+        found.append((effect[col], {"label": label, "value": shown(answers, value), "usual": usual, "tag": tag}))
+    return [item for _, item in sorted(found, key=lambda f: -f[0])]
 
 
 def predict(slug, values):
@@ -96,12 +126,15 @@ def predict(slug, values):
     for i, col in enumerate(columns):
         changed.loc[i, col] = check["reference"][answer][col]
     effect = main[target] - check["model"].predict_proba(changed)[:, target]
-    reasons = [{"label": label, "value": shown(answers, values[col]), "effect": round(100 * float(effect[columns.index(col)]), 1)}
+    effect = dict(zip(columns, effect.astype(float)))
+    reasons = [{"label": label, "value": shown(answers, values[col]), "effect": round(100 * effect[col], 1)}
                for col, label, _, answers in questions(slug) if col in given]
     reasons = sorted((r for r in reasons if abs(r["effect"]) >= .5), key=lambda r: -abs(r["effect"]))
 
     return {
         "answer": answer, "score": round(100 * float(main[target])), "reasons": reasons[:5],
+        "level": None if match else int(main[1] >= MEDIUM) + int(main[1] >= HIGH),
+        "attention": None if match else attention(slug, values, effect),
         "ranking": [{"name": names(slug)[i], "score": round(100 * float(main[i]))} for i in main.argsort()[::-1]] if match else None,
         "outside": [label for col, label, _, _ in questions(slug) if col in given and col in check["learned"] and not check["learned"][col][0] <= values[col] <= check["learned"][col][1]],
     }

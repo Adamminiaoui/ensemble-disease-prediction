@@ -11,9 +11,12 @@ YES_NO = [("Yes", "yes"), ("No", "no")]
 YES_NO_01 = [("Yes", 1), ("No", 0)]
 GRADE = [("Absent", 0), ("Mild", 1), ("Moderate", 2), ("Strong", 3)]
 
+# Answers that need no attention, when it is not simply "No"
+FINE = {"chest pain type": [4], "resting ecg": [0], "ST slope": [1], "Sg": [1.02, 1.025], "Al": [0], "Su": [0], "Rbc": [1]}
+
 DIABETES = [
     ("About you", [
-        ("age", "How old are you?", "", (1, 120, "years", "")),
+        ("age", "How old are you?", "", (16, 120, "years", "")),      # the youngest patient of the data is 16
         ("gender", "What is your sex?", "", [("Female", "female"), ("Male", "male")]),
         ("obesity", "Do you live with obesity?", "A body mass index of 30 or more.", YES_NO),
     ]),
@@ -137,19 +140,22 @@ CHECKS = {
         "id": "D08", "name": "Diabetes", "organ": "drop", "steps": DIABETES,
         "title": "Check for diabetes", "need": "16 quick questions. No test results needed.",
         "yes": "Your answers look like those of people ill with diabetes.", "no": "Good news! Your answers look like those of people without diabetes.",
-        "names": ["no diabetes", "diabetes"], "advice": "It’s better to see a doctor. A simple blood test can confirm it.",
+        "some": "Some of your answers look like those of people ill with diabetes.", "signs": "signs of diabetes",
+        "names": ["no diabetes", "diabetes"], "advice": "See a doctor soon. A simple blood test can confirm it.", "ask": "Ask a doctor. A simple blood test will give you a clear answer.",
     },
     "heart": {
         "id": "D01", "name": "Heart", "organ": "heart", "steps": HEART,
         "title": "Check your heart", "need": "Have your blood test, ECG and stress test results with you.",
         "yes": "Your values look like those of people ill with heart disease.", "no": "Good news! Your values look like those of people without heart disease.",
-        "names": ["no heart disease", "heart disease"], "advice": "It’s better to see a doctor or a cardiologist. Take this page with you.",
+        "some": "Some of your values look like those of people ill with heart disease.", "signs": "signs of heart disease",
+        "names": ["no heart disease", "heart disease"], "advice": "See a doctor or a cardiologist soon. Take this page with you.", "ask": "Ask a doctor or a cardiologist, and show them this page.",
     },
     "kidneys": {
         "id": "D13", "name": "Kidneys", "organ": "kidneys", "steps": KIDNEYS,
         "title": "Check your kidneys", "need": "Have your latest blood and urine results with you.",
         "yes": "Your values look like those of people ill with chronic kidney disease.", "no": "Good news! Your values look like those of people without kidney disease.",
-        "names": ["no kidney disease", "chronic kidney disease"], "advice": "It’s better to see a doctor. Take this page with you.",
+        "some": "Some of your values look like those of people ill with chronic kidney disease.", "signs": "signs of kidney disease",
+        "names": ["no kidney disease", "chronic kidney disease"], "advice": "See a doctor soon. Take this page with you.", "ask": "Ask a doctor, and show them this page.",
     },
     "skin": {
         "id": "D16", "name": "Skin", "organ": "skin", "steps": SKIN,
