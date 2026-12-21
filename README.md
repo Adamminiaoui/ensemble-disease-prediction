@@ -1,6 +1,6 @@
 # Prédiction de maladies par apprentissage d'ensemble
 
-Projet académique du groupe **Deep Thinkers**. Nous comparons six algorithmes d'ensemble (Bagging, Random Forest, AdaBoost, Gradient Boosting, XGBoost et Stacking) sur 16 jeux de données médicaux : cœur, foie, diabète, reins et peau. Cinq modèles sont ensuite réunis dans un site web.
+Projet académique du groupe **Deep Thinkers**. Nous comparons six algorithmes d'ensemble (Bagging, Random Forest, AdaBoost, Gradient Boosting, XGBoost et Stacking) sur 16 jeux de données médicaux : cœur, foie, diabète, reins et peau. Cinq modèles sont ensuite réunis dans un site web : **[deep-thinkers.onrender.com](https://deep-thinkers.onrender.com)** (environ une minute d'attente s'il est en veille).
 
 Article de référence : Mahajan et al. (2024), [*A comparative evaluation of machine learning ensemble approaches for disease prediction using multiple datasets*](https://doi.org/10.1007/s12553-024-00835-w). Méthode : TDSP (Team Data Science Process).
 
@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt
 
 ## Utilisation
 
-**Le site web** fonctionne sans télécharger les données :
+**Le site web** est [en ligne](https://deep-thinkers.onrender.com). Pour le lancer en local, sans télécharger les données :
 
 ```
 python -m pip install -r website/requirements.txt
@@ -83,7 +83,7 @@ D07 compare deux cancers du foie (HCC et ICC). Il ne dit pas si une personne est
 | Modélisation | Aucune | 6 algorithmes réglés par `GridSearchCV`, soit 96 modèles suivis avec MLflow |
 | Évaluation | Aucune | Accuracy, F1, AUC, matrices de confusion et comparaison avec l'article |
 | Interprétation | Aucune | Variables les plus utiles et rapport d'explicabilité pour tous |
-| Déploiement | Aucun | Site web Flask avec 5 modèles |
+| Déploiement | Aucun | Site web Flask avec 5 modèles, en ligne sur Render |
 
 ## Données
 
