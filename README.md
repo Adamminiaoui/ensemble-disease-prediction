@@ -1,6 +1,6 @@
 # Prédiction de maladies par apprentissage d'ensemble
 
-Projet académique du groupe **Deep Thinkers**. Nous comparons six algorithmes d'ensemble (Bagging, Random Forest, AdaBoost, Gradient Boosting, XGBoost et Stacking) sur 16 jeux de données médicaux : cœur, foie, diabète, reins et peau. Cinq modèles sont ensuite réunis dans un site web, **EarlySign** : **[deep-thinkers.onrender.com](https://deep-thinkers.onrender.com)** (environ une minute d'attente s'il est en veille).
+Projet académique du groupe **Deep Thinkers**. Nous comparons six algorithmes d'ensemble (Bagging, Random Forest, AdaBoost, Gradient Boosting, XGBoost et Stacking) sur 16 jeux de données médicaux : cœur, foie, diabète, reins et peau. Cinq modèles sont ensuite réunis dans un site web, **EarlySign** : **[earlysign.onrender.com](https://earlysign.onrender.com)** (environ une minute d'attente s'il est en veille).
 
 Article de référence : Mahajan et al. (2024), [*A comparative evaluation of machine learning ensemble approaches for disease prediction using multiple datasets*](https://doi.org/10.1007/s12553-024-00835-w). Méthode : TDSP (Team Data Science Process).
 
@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt
 
 ## Utilisation
 
-**Le site web** est [en ligne](https://deep-thinkers.onrender.com). Pour le lancer en local, sans télécharger les données :
+**Le site web** est [en ligne](https://earlysign.onrender.com). Pour le lancer en local, sans télécharger les données :
 
 ```
 python -m pip install -r website/requirements.txt
