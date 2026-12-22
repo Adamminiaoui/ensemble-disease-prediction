@@ -35,6 +35,8 @@ h1:focus, h2:focus { outline: none; }
 /* Header */
 .top { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem var(--gap); }
 .brand { display: flex; align-items: center; gap: .7rem; font-weight: 700; font-size: 1.15rem; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
+.brand span { line-height: 1.1; }
+.brand small { display: block; margin-top: .2rem; font-size: .8rem; font-weight: 500; letter-spacing: -.01em; color: #4b475a; }
 body:not(.home) .top::before { content: ''; position: absolute; inset: 0 0 -1.2rem; z-index: -1; background: linear-gradient(#e9e4f7 55%, #e9e4f700); pointer-events: none; }
 @supports (animation-timeline: scroll()) { body:not(.home) .top::before { animation: appear linear both; animation-timeline: scroll(); animation-range: 0 80px; } }
 @keyframes appear { from { opacity: 0; } }
@@ -160,9 +162,11 @@ dt { color: var(--soft); } dd { margin: 0; font-weight: 600; }
 .page { padding: 14vh var(--gap); }
 .page h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); }
 
-.foot { position: relative; z-index: 6; text-align: center; padding: 1rem var(--gap) 1.6rem; color: #4b475a; }
+.foot { position: relative; z-index: 6; text-align: center; padding: .2rem var(--gap) .8rem; color: #4b475a; }
 body:has(#result:not([hidden])) .foot { display: none; }
 .home .foot { text-align: left; max-width: 50vw; }
+.foot p { margin: 0; }
+.foot .team { margin-top: .3rem; font-size: .9rem; }
 
 @media (max-width: 899px) {
   .menu { display: block; }

@@ -1,4 +1,4 @@
-"""Deep Thinkers website. Run: python website/app.py then open http://127.0.0.1:8000
+"""EarlySign website, by Deep Thinkers. Run: python website/app.py then open http://127.0.0.1:8000
 
 The site uses the models already trained in the project (website/models). It never stores an answer.
 """

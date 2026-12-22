@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ check.title }}: Deep Thinkers{% endblock %}
+{% block title %}{{ check.title }}: EarlySign{% endblock %}
 {% block main %}
 <div class="lab" data-slug="{{ slug }}" data-organ="{{ check.organ }}" style="--tone:var(--{{ check.organ }})">
   <aside class="organ"><canvas id="stage" aria-hidden="true"></canvas></aside>
@@ -39,7 +39,7 @@
     </form>
 
     <section id="result" class="sheet" hidden>
-      <p class="paper"><b>Deep Thinkers</b><span>{{ check.title }}</span><span id="date"></span></p>
+      <p class="paper"><b>EarlySign <small>by Deep Thinkers</small></b><span>{{ check.title }}</span><span id="date"></span></p>
       <h1 id="answer" tabindex="-1"></h1>
       <p class="advice" id="advice"></p>
       <p id="outside" class="note" hidden></p>

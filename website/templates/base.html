@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Deep Thinkers{% endblock %}</title>
+<title>{% block title %}EarlySign{% endblock %}</title>
 <meta name="description" content="Answer a few questions, see if your signs match those of real patients, and know when to see a doctor.">
 <meta name="theme-color" content="#ecebf3">
 <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <body class="{% block body %}{% endblock %}">
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
-  <a class="brand" href="/"><img src="/static/logo.svg" width="54" height="51" alt="">Deep Thinkers</a>
+  <a class="brand" href="/"><img src="/static/logo.svg" width="54" height="51" alt=""><span>EarlySign <small>by Deep Thinkers</small></span></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
     {% for slug, c in checks.items() %}
@@ -25,6 +25,7 @@
 <main id="content">{% block main %}{% endblock %}</main>
 <footer class="foot">
   <p>We help you notice the signs. Only a doctor can give you a diagnosis.</p>
+  <p class="team">EarlySign is a student project by the <b>Deep Thinkers</b> team.</p>
 </footer>
 <script>
   const menu = document.querySelector('.menu'), toggle = open => menu.setAttribute('aria-expanded', document.body.classList.toggle('nav-open', open));
